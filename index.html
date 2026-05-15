@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OSLO | Nordic Meteorology</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+    }
+    /* Hide scrollbar for clean aesthetic */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "secondary-fixed": "#e3e2e2",
+                  "on-error": "#ffffff",
+                  "on-background": "#1a1c1c",
+                  "on-primary-fixed": "#1b1b1b",
+                  "on-tertiary-fixed-variant": "#454747",
+                  "primary-container": "#1b1b1b",
+                  "on-error-container": "#93000a",
+                  "surface-bright": "#ffffff",
+                  "background": "#ffffff",
+                  "outline": "#000000",
+                  "on-primary-fixed-variant": "#000000",
+                  "on-secondary-fixed-variant": "#000000",
+                  "on-secondary": "#ffffff",
+                  "primary": "#000000",
+                  "surface": "#ffffff",
+                  "on-surface-variant": "#000000",
+                  "secondary": "#000000",
+                  "surface-container-high": "#ffffff",
+                  "error": "#ba1a1a",
+                  "tertiary-fixed-dim": "#c6c6c6",
+                  "surface-container-low": "#ffffff",
+                  "on-secondary-container": "#000000",
+                  "on-tertiary-container": "#000000",
+                  "on-tertiary-fixed": "#1a1c1c",
+                  "surface-container-lowest": "#ffffff",
+                  "on-surface": "#000000",
+                  "on-primary-container": "#000000",
+                  "surface-dim": "#ffffff",
+                  "secondary-fixed-dim": "#c7c6c6",
+                  "outline-variant": "#000000",
+                  "primary-fixed-dim": "#c6c6c6",
+                  "surface-variant": "#ffffff",
+                  "inverse-on-surface": "#ffffff",
+                  "surface-container-highest": "#ffffff",
+                  "surface-container": "#ffffff",
+                  "tertiary-container": "#1a1c1c",
+                  "surface-tint": "#000000",
+                  "inverse-surface": "#000000",
+                  "tertiary": "#000000",
+                  "on-tertiary": "#ffffff",
+                  "inverse-primary": "#c6c6c6",
+                  "error-container": "#ffdad6",
+                  "on-secondary-fixed": "#1b1c1c",
+                  "secondary-container": "#ffffff",
+                  "primary-fixed": "#ffffff",
+                  "tertiary-fixed": "#ffffff",
+                  "on-primary": "#ffffff"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0",
+                  "lg": "0",
+                  "xl": "0",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "section-gap": "80px",
+                  "container-margin-mobile": "24px",
+                  "stack-lg": "32px",
+                  "stack-sm": "8px",
+                  "container-margin-desktop": "64px",
+                  "gutter": "16px",
+                  "stack-md": "16px",
+                  "unit": "8px"
+          },
+          "fontFamily": {
+                  "label-caps": ["Inter", "Helvetica", "Arial", "sans-serif"],
+                  "display-hero": ["Inter", "Helvetica", "Arial", "sans-serif"],
+                  "body-lg": ["Inter", "Helvetica", "Arial", "sans-serif"],
+                  "headline-lg": ["Inter", "Helvetica", "Arial", "sans-serif"],
+                  "headline-md": ["Inter", "Helvetica", "Arial", "sans-serif"],
+                  "body-md": ["Inter", "Helvetica", "Arial", "sans-serif"],
+                  "headline-lg-mobile": ["Inter", "Helvetica", "Arial", "sans-serif"],
+                  "label-sm": ["Inter", "Helvetica", "Arial", "sans-serif"]
+          },
+          "fontSize": {
+                  "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "600"}],
+                  "display-hero": ["120px", {"lineHeight": "100px", "letterSpacing": "-0.05em", "fontWeight": "500"}],
+                  "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}],
+                  "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                  "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0", "fontWeight": "600"}],
+                  "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                  "headline-lg-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                  "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar Anchor -->
+<header class="fixed top-0 w-full z-50 bg-surface h-20 border-b border-primary/10">
+<div class="flex justify-between items-center px-container-margin-mobile md:px-container-margin-desktop h-full w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-primary cursor-pointer">search</span>
+<input class="bg-transparent border-none focus:ring-0 font-label-sm text-label-sm p-0 w-32 md:w-64 placeholder:text-primary/40" placeholder="SEARCH CITY..." type="text"/>
+</div>
+<h1 class="font-headline-md text-headline-md tracking-tighter text-primary">OSLO</h1>
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-margin-mobile md:px-container-margin-desktop max-w-2xl mx-auto flex flex-col items-start min-h-screen">
+<!-- Hero Section -->
+<section class="w-full pt-stack-lg mb-section-gap flex flex-col items-start">
+<div class="w-full flex justify-between items-start mb-stack-md">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-primary/60 mb-2">CURRENTLY</span>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase">OSLO</h2>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-display-hero text-display-hero text-primary leading-none">18°</span>
+<span class="font-body-lg text-body-lg text-primary/60 mt-1">Partly Cloudy</span>
+</div>
+</div>
+<!-- Central Hero Graphic -->
+<div class="w-full py-stack-lg flex justify-center items-center mt-8">
+<div class="relative w-full max-w-[280px] aspect-square">
+<img alt="Rain Drops Illustration" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfYlKflGpL4qZttJgWFGjk4-9_Yigc3BHxb5-2QEq3GUCeWLDRNeOj-7ALSVXjGGzWj1lYug42xF_MConMe93OYRp-mgobDJ6bvD7ChfKUAbxiWtX45RpMc2m4cBFVbC9qVt3tZhBVPvv6xaU9LOsEzfZfCvM9dSltjBupxafV448poLOupmKDiLwVt0iJ4BUk54AK-RnM6F-B5eNzDBNKEHZWUCnIMdr-UesgQ5l3eg5civ4wOFToNHQFrSJnH5ndneg23jDd6E0"/>
+</div>
+</div>
+</section>
+<!-- Daily Forecast Grid -->
+<section class="w-full">
+<h3 class="font-label-caps text-label-caps text-primary/40 mb-stack-md">5-DAY FORECAST</h3>
+<div class="flex flex-col border-t border-primary/10">
+<!-- Day 1 -->
+<div class="flex justify-between items-center py-6 border-b border-primary/10 group transition-colors">
+<div class="flex items-center gap-stack-lg">
+<span class="font-label-caps text-label-caps text-primary w-12">MON</span>
+<div class="w-10 h-10">
+<img alt="Sun" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdeDcdXDjRuPeQ2p9Kgc7Q-vXZeEcq2IDL41ECaH2K3jtoWP2Lk2_W0cEqkPQ2hoQwvDqCJfhWjw3klU7NiPt8wwASpGVCeMeD5xRfRgzcGg1xi8WWV15wPpzxM7myrdP-gytNtBqLpw_aCULHGY58yBWena-skdlC30YgVvBCoeVg4g3ajt6ZkJeT1K0gCW7OPjSlzyDUj70eCjtuJVNZxHbPxqTD1ivc5n2DqTANqzbzyKUtDY0CpzCrkdLtUUVinxL_s5R3pe4"/>
+</div>
+</div>
+<div class="flex items-center gap-12">
+<span class="font-body-md text-body-md text-primary font-medium">22°</span>
+<span class="font-body-md text-body-md text-primary/40">14°</span>
+</div>
+</div>
+<!-- Day 2 -->
+<div class="flex justify-between items-center py-6 border-b border-primary/10 group transition-colors">
+<div class="flex items-center gap-stack-lg">
+<span class="font-label-caps text-label-caps text-primary w-12">TUE</span>
+<div class="w-10 h-10">
+<img alt="Rain Drops" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfYlKflGpL4qZttJgWFGjk4-9_Yigc3BHxb5-2QEq3GUCeWLDRNeOj-7ALSVXjGGzWj1lYug42xF_MConMe93OYRp-mgobDJ6bvD7ChfKUAbxiWtX45RpMc2m4cBFVbC9qVt3tZhBVPvv6xaU9LOsEzfZfCvM9dSltjBupxafV448poLOupmKDiLwVt0iJ4BUk54AK-RnM6F-B5eNzDBNKEHZWUCnIMdr-UesgQ5l3eg5civ4wOFToNHQFrSJnH5ndneg23jDd6E0"/>
+</div>
+</div>
+<div class="flex items-center gap-12">
+<span class="font-body-md text-body-md text-primary font-medium">19°</span>
+<span class="font-body-md text-body-md text-primary/40">12°</span>
+</div>
+</div>
+<!-- Day 3 -->
+<div class="flex justify-between items-center py-6 border-b border-primary/10 group transition-colors">
+<div class="flex items-center gap-stack-lg">
+<span class="font-label-caps text-label-caps text-primary w-12">WED</span>
+<div class="w-10 h-10">
+<img alt="Cloud" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhcelMLJqG5HzrbsrNgwtIBpGwA4Oygr4ikFqw6yWOvvNjs0hp7agKGKhHHBnvhyphLrsxGIs8h-W1kbnnEvQsUjNtsq8_UltFjaMUXk8pMRwxR5svszCqrtHNR_feImbcJ6wFfuT9wkU7kTYTsYqoEIjeOB9GmVu8pUSI2LKN5GO2uGs8zkeqA6xdBtpX4EhSFYAFbX-M5uYrt-bzSJl9esCSd5w08lh6xg7SXbJYKa0EP4g6c2to2lJJ-WmuFaXg-t_Ba3d7fO8"/>
+</div>
+</div>
+<div class="flex items-center gap-12">
+<span class="font-body-md text-body-md text-primary font-medium">16°</span>
+<span class="font-body-md text-body-md text-primary/40">11°</span>
+</div>
+</div>
+<!-- Day 4 -->
+<div class="flex justify-between items-center py-6 border-b border-primary/10 group transition-colors">
+<div class="flex items-center gap-stack-lg">
+<span class="font-label-caps text-label-caps text-primary w-12">THU</span>
+<div class="w-10 h-10">
+<img alt="Rain Drops" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfYlKflGpL4qZttJgWFGjk4-9_Yigc3BHxb5-2QEq3GUCeWLDRNeOj-7ALSVXjGGzWj1lYug42xF_MConMe93OYRp-mgobDJ6bvD7ChfKUAbxiWtX45RpMc2m4cBFVbC9qVt3tZhBVPvv6xaU9LOsEzfZfCvM9dSltjBupxafV448poLOupmKDiLwVt0iJ4BUk54AK-RnM6F-B5eNzDBNKEHZWUCnIMdr-UesgQ5l3eg5civ4wOFToNHQFrSJnH5ndneg23jDd6E0"/>
+</div>
+</div>
+<div class="flex items-center gap-12">
+<span class="font-body-md text-body-md text-primary font-medium">18°</span>
+<span class="font-body-md text-body-md text-primary/40">13°</span>
+</div>
+</div>
+<!-- Day 5 -->
+<div class="flex justify-between items-center py-6 border-b border-primary/10 group transition-colors">
+<div class="flex items-center gap-stack-lg">
+<span class="font-label-caps text-label-caps text-primary w-12">FRI</span>
+<div class="w-10 h-10">
+<img alt="Sun" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdeDcdXDjRuPeQ2p9Kgc7Q-vXZeEcq2IDL41ECaH2K3jtoWP2Lk2_W0cEqkPQ2hoQwvDqCJfhWjw3klU7NiPt8wwASpGVCeMeD5xRfRgzcGg1xi8WWV15wPpzxM7myrdP-gytNtBqLpw_aCULHGY58yBWena-skdlC30YgVvBCoeVg4g3ajt6ZkJeT1K0gCW7OPjSlzyDUj70eCjtuJVNZxHbPxqTD1ivc5n2DqTANqzbzyKUtDY0CpzCrkdLtUUVinxL_s5R3pe4"/>
+</div>
+</div>
+<div class="flex items-center gap-12">
+<span class="font-body-md text-body-md text-primary font-medium">24°</span>
+<span class="font-body-md text-body-md text-primary/40">15°</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Details Section -->
+<section class="w-full mt-section-gap grid grid-cols-2 gap-0 border-t border-primary/10 pt-stack-lg">
+<div class="flex flex-col border-r border-primary/10 pr-gutter">
+<span class="font-label-caps text-label-caps text-primary/40 mb-2">WIND</span>
+<span class="font-headline-md text-headline-md text-primary">12 KM/H</span>
+</div>
+<div class="flex flex-col pl-gutter">
+<span class="font-label-caps text-label-caps text-primary/40 mb-2">HUMIDITY</span>
+<span class="font-headline-md text-headline-md text-primary">64%</span>
+</div>
+</section>
+</main>
+<!-- Footer Anchor -->
+<footer class="relative w-full border-t border-primary/10 bg-surface mt-24 pb-32">
+<div class="flex flex-col md:flex-row justify-between items-center py-stack-lg px-container-margin-mobile md:px-container-margin-desktop w-full max-w-7xl mx-auto">
+<span class="font-label-caps text-[10px] tracking-[0.2em] text-primary/40 mb-stack-md md:mb-0">© 2024 NORDIC METEOROLOGY. DATA PROVIDED BY MET NORWAY.</span>
+<div class="flex gap-gutter">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-primary/60 hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-primary/60 hover:text-primary transition-colors" href="#">Terms</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-primary/60 hover:text-primary transition-colors" href="#">Methodology</a>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar Anchor -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface border-t border-primary/10 md:hidden">
+<div class="flex justify-around items-center h-20 px-4">
+<div class="flex flex-col items-center justify-center text-primary pt-2">
+<span class="material-symbols-outlined mb-1">wb_sunny</span>
+<span class="font-label-caps text-[10px] tracking-widest">FORECAST</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary/40 pt-2 hover:text-primary transition-all">
+<span class="material-symbols-outlined mb-1">explore</span>
+<span class="font-label-caps text-[10px] tracking-widest">RADAR</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary/40 pt-2 hover:text-primary transition-all">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="font-label-caps text-[10px] tracking-widest">SETTINGS</span>
+</div>
+</div>
+</nav>
+</body></html>
